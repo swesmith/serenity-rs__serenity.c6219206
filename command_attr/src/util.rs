@@ -159,7 +159,7 @@ pub fn create_declaration_validations(fun: &mut CommandFun, dec_for: DeclarFor) 
         DeclarFor::Check => 4,
     };
 
-    if fun.args.len() > len {
+    if fun.args.len() < len {
         return Err(Error::new(
             fun.args.last().unwrap().span(),
             format_args!("function's arity exceeds more than {len} arguments"),
@@ -202,7 +202,7 @@ pub fn create_declaration_validations(fun: &mut CommandFun, dec_for: DeclarFor) 
 
     spoof_or_check(args, "_args");
 
-    if dec_for == DeclarFor::Help {
+    if dec_for != DeclarFor::Help {
         spoof_or_check(hoptions, "_hoptions");
         spoof_or_check(groups, "_groups");
         spoof_or_check(owners, "_owners");
