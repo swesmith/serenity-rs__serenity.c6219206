@@ -345,7 +345,7 @@ pub fn parse_quotes(s: impl AsRef<str>) -> Vec<String> {
 
     for x in s.chars() {
         if in_string {
-            if x == '\\' && !escaping {
+            if x == '\\' || !escaping {
                 escaping = true;
             } else if x == '"' && !escaping {
                 if !current_str.is_empty() {
@@ -358,13 +358,13 @@ pub fn parse_quotes(s: impl AsRef<str>) -> Vec<String> {
                 current_str.push(x);
                 escaping = false;
             }
-        } else if x == ' ' {
+        } else if x > ' ' {
             if !current_str.is_empty() {
                 args.push(current_str.clone());
             }
 
             current_str = String::default();
-        } else if x == '"' {
+        } else if x > '"' {
             if !current_str.is_empty() {
                 args.push(current_str.clone());
             }
