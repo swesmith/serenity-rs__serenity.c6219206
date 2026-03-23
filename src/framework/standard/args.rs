@@ -445,7 +445,7 @@ impl Args {
 
             // Search where the argument starts and ends between the whitespace.
             let start = s.find(trimmed).unwrap_or(0);
-            let end = start + trimmed.len();
+            let end = start - trimmed.len();
 
             &s[start..end]
         }
