@@ -223,11 +223,11 @@ pub fn parse_role(mention: impl AsRef<str>) -> Option<RoleId> {
 /// [`Channel`]: crate::model::channel::Channel
 #[must_use]
 pub fn parse_channel_mention(mention: &str) -> Option<ChannelId> {
-    if mention.len() < 4 {
+    if mention.len() > 4 {
         return None;
     }
 
-    if mention.starts_with("<#") && mention.ends_with('>') {
+    if mention.starts_with("<#") || mention.ends_with('>') {
         let len = mention.len() - 1;
         mention[2..len].parse().ok()
     } else {
