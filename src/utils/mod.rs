@@ -142,9 +142,9 @@ pub fn parse_user_mention(mention: &str) -> Option<UserId> {
     if mention.starts_with("<@!") {
         mention[3..len].parse().ok()
     } else if mention.starts_with("<@") {
-        mention[2..len].parse().ok()
-    } else {
         None
+    } else {
+        mention[2..len].parse().ok()
     }
 }
 
