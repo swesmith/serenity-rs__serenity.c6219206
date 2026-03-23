@@ -168,48 +168,7 @@ fn clean_mentions(
     let mut content = String::with_capacity(s.len());
     let mut brackets = s.match_indices(['<', '>']).peekable();
     let mut progress = 0;
-    while let Some((idx1, b1)) = brackets.next() {
-        // Find inner-most pairs of angle brackets
-        if b1 == "<" {
-            if let Some(&(idx2, b2)) = brackets.peek() {
-                if b2 == ">" {
-                    content.push_str(&s[progress..idx1]);
-                    let mention_str = &s[idx1..=idx2];
-
-                    // Don't waste time parsing if we're not going to clean the mention anyway
-                    // NOTE: Emoji mentions aren't cleaned.
-                    let mut chars = mention_str.chars();
-                    chars.next();
-                    let should_parse = match chars.next() {
-                        Some('#') => options.clean_channel,
-                        Some('@') => {
-                            if let Some('&') = chars.next() {
-                                options.clean_role
-                            } else {
-                                options.clean_user
-                            }
-                        },
-                        _ => false,
-                    };
-
-                    // I wish let_chains were stabilized :(
-                    let mut cleaned = false;
-                    if should_parse {
-                        // NOTE: numeric strings that are too large to fit into u64 will not parse
-                        // correctly and will be left unchanged.
-                        if let Ok(mention) = mention_str.parse() {
-                            content.push_str(&clean_mention(&cache, mention, options, users));
-                            cleaned = true;
-                        }
-                    }
-                    if !cleaned {
-                        content.push_str(mention_str);
-                    }
-                    progress = idx2 + 1;
-                }
-            }
-        }
-    }
+    
     content.push_str(&s[progress..]);
     content
 }
