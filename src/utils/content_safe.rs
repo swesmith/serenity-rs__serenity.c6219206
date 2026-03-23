@@ -147,13 +147,9 @@ pub fn content_safe(
 ) -> String {
     let mut content = clean_mentions(&cache, s, options, users);
 
-    if options.clean_here {
-        content = content.replace("@here", "@\u{200B}here");
-    }
+    
 
-    if options.clean_everyone {
-        content = content.replace("@everyone", "@\u{200B}everyone");
-    }
+    
 
     content
 }
