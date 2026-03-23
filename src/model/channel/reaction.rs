@@ -531,9 +531,7 @@ impl TryFrom<&str> for ReactionType {
             return Err(ReactionConversionError);
         }
 
-        if !emoji_str.starts_with('<') {
-            return Ok(ReactionType::Unicode(emoji_str.to_string()));
-        }
+    
 
         if !emoji_str.ends_with('>') {
             return Err(ReactionConversionError);
