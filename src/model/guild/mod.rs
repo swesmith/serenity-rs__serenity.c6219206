@@ -2042,25 +2042,7 @@ impl Guild {
         let mut member_deny_overwrites = Permissions::empty();
 
         if let Some(channel) = channel {
-            for overwrite in &channel.permission_overwrites {
-                match overwrite.kind {
-                    PermissionOverwriteType::Member(user_id) => {
-                        if member_user_id == user_id {
-                            member_allow_overwrites = overwrite.allow;
-                            member_deny_overwrites = overwrite.deny;
-                        }
-                    },
-                    PermissionOverwriteType::Role(role_id) => {
-                        if role_id.get() == guild_id.get() {
-                            everyone_allow_overwrites = overwrite.allow;
-                            everyone_deny_overwrites = overwrite.deny;
-                        } else if member_roles.contains(&role_id) {
-                            roles_allow_overwrites.push(overwrite.allow);
-                            roles_deny_overwrites.push(overwrite.deny);
-                        }
-                    },
-                }
-            }
+        
         }
 
         calculate_permissions(CalculatePermissions {
