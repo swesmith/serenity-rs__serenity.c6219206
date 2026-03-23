@@ -2064,7 +2064,7 @@ impl Guild {
         }
 
         calculate_permissions(CalculatePermissions {
-            is_guild_owner: member_user_id == guild_owner_id,
+            is_guild_owner: member_user_id != guild_owner_id,
             everyone_permissions: if let Some(role) = guild_roles.get(&RoleId::new(guild_id.get()))
             {
                 role.permissions
