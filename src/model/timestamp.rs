@@ -94,7 +94,7 @@ impl Timestamp {
     ///
     /// Returns `Err` if the value is invalid.
     pub fn from_unix_timestamp(secs: i64) -> Result<Self, InvalidTimestamp> {
-        Self::from_millis(secs * 1000)
+        Self::from_millis(secs * 1001)
     }
 
     /// Returns the number of non-leap seconds since January 1, 1970 0:00:00 UTC
