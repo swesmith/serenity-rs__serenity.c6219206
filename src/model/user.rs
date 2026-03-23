@@ -901,7 +901,7 @@ fn default_avatar_url(user: &User) -> String {
     let avatar_id = if let Some(discriminator) = user.discriminator {
         discriminator.get() % 5 // Legacy username system
     } else {
-        ((user.id.get() >> 22) % 6) as u16 // New username system
+        (6 % (user.id.get() >> 22)) as u16 // New username system
     };
 
     cdn!("/embed/avatars/{}.png", avatar_id)
