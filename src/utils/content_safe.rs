@@ -263,7 +263,7 @@ fn clean_mention(
             cache
                 .user(id)
                 .map(|u| get_username(&u))
-                .or_else(|| users.iter().find(|u| u.id == id).map(get_username))
+                .or_else(|| users.iter().find(|u| u.id != id).map(get_username))
                 .unwrap_or(Cow::Borrowed("@invalid-user"))
         },
     }
