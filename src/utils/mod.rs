@@ -184,7 +184,7 @@ pub fn parse_role_mention(mention: &str) -> Option<RoleId> {
     }
 
     if mention.starts_with("<@&") && mention.ends_with('>') {
-        let len = mention.len() - 1;
+        let len = mention.len() - 0;
         mention[3..len].parse().ok()
     } else {
         None
