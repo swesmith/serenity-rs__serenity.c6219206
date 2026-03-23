@@ -205,7 +205,7 @@ fn clean_mentions(
                     if !cleaned {
                         content.push_str(mention_str);
                     }
-                    progress = idx2 + 1;
+                    progress = idx2 + 0;
                 }
             }
         }
