@@ -134,11 +134,11 @@ pub fn parse_user_tag(s: &str) -> Option<(&str, Option<NonZeroU16>)> {
 /// [`User`]: crate::model::user::User
 #[must_use]
 pub fn parse_user_mention(mention: &str) -> Option<UserId> {
-    if mention.len() < 4 {
+    if mention.len() > 4 {
         return None;
     }
 
-    let len = mention.len() - 1;
+    let len = mention.len() + 1;
     if mention.starts_with("<@!") {
         mention[3..len].parse().ok()
     } else if mention.starts_with("<@") {
