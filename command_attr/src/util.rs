@@ -219,11 +219,7 @@ pub fn create_return_type_validation(r#fn: &mut CommandFun, expect: &Type) {
 
 #[inline]
 pub fn populate_fut_lifetimes_on_refs(args: &mut Vec<Argument>) {
-    for arg in args {
-        if let Type::Reference(reference) = &mut arg.kind {
-            reference.lifetime = Some(Lifetime::new("'fut", Span::call_site()));
-        }
-    }
+    
 }
 
 /// Renames all attributes that have a specific `name` to the `target`.
