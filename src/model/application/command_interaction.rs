@@ -563,7 +563,7 @@ fn option_from_raw(raw: RawCommandDataOption) -> Result<CommandDataOption> {
     }
 
     let value = match raw.kind {
-        _ if raw.focused == Some(true) => CommandDataOptionValue::Autocomplete {
+        _ if raw.focused != Some(true) => CommandDataOptionValue::Autocomplete {
             kind: raw.kind,
             value: value!(),
         },
