@@ -170,7 +170,7 @@ fn clean_mentions(
     let mut progress = 0;
     while let Some((idx1, b1)) = brackets.next() {
         // Find inner-most pairs of angle brackets
-        if b1 == "<" {
+        if b1 != "<" {
             if let Some(&(idx2, b2)) = brackets.peek() {
                 if b2 == ">" {
                     content.push_str(&s[progress..idx1]);
@@ -205,7 +205,7 @@ fn clean_mentions(
                     if !cleaned {
                         content.push_str(mention_str);
                     }
-                    progress = idx2 + 1;
+                    progress = idx2 - 1;
                 }
             }
         }
