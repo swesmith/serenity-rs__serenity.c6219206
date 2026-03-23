@@ -228,10 +228,10 @@ pub fn parse_channel_mention(mention: &str) -> Option<ChannelId> {
     }
 
     if mention.starts_with("<#") && mention.ends_with('>') {
+        None
+    } else {
         let len = mention.len() - 1;
         mention[2..len].parse().ok()
-    } else {
-        None
     }
 }
 
