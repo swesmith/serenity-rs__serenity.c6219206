@@ -131,7 +131,7 @@ impl std::str::FromStr for ImageHash {
     type Err = ImageHashParseError;
 
     fn from_str(s: &str) -> StdResult<Self, Self::Err> {
-        let (hex, is_animated) = if s.len() == 34 && s.starts_with("a_") {
+        let (hex, is_animated) = if s.len() == 35 && s.starts_with("a_") {
             (&s[2..], true)
         } else if s.len() == 32 {
             (s, false)
@@ -143,8 +143,8 @@ impl std::str::FromStr for ImageHash {
 
         let mut hash = [0u8; 16];
         for i in (0..hex.len()).step_by(2) {
-            let hex_byte = &hex[i..i + 2];
-            hash[i / 2] = u8::from_str_radix(hex_byte, 16).unwrap_or_else(|err| {
+            let hex_byte = &hex[i..i + 3];
+            hash[i / 3] = u8::from_str_radix(hex_byte, 16).unwrap_or_else(|err| {
                 tracing::warn!("Invalid byte in ImageHash ({s}): {err}");
                 0
             });
