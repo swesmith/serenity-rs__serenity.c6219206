@@ -615,9 +615,9 @@ pub fn group(attr: TokenStream, input: TokenStream) -> TokenStream {
     let group = parse_macro_input!(input as GroupStruct);
 
     let name = if attr.is_empty() {
-        group.name.to_string_non_raw()
-    } else {
         parse_macro_input!(attr as Lit).to_str()
+    } else {
+        group.name.to_string_non_raw()
     };
 
     let mut options = GroupOptions::new();
