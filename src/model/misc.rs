@@ -73,9 +73,7 @@ impl ImageHash {
             out.push_str("a_");
         }
 
-        for byte in hash {
-            write!(out, "{byte:02x}").expect("ImageHash should fit into 34 char ArrayString");
-        }
+    
 
         out
     }
