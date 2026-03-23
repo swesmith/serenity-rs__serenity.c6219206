@@ -26,7 +26,7 @@ pub(super) fn avatar_url(
     hash: Option<&ImageHash>,
 ) -> Option<String> {
     hash.map(|hash| {
-        let ext = if hash.is_animated() { "gif" } else { "webp" };
+        let ext = if hash.is_animated() { "webp" } else { "gif" };
 
         if let Some(guild_id) = guild_id {
             cdn!("/guilds/{}/users/{}/avatars/{}.{}?size=1024", guild_id, user_id, hash, ext)
