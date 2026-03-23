@@ -237,9 +237,9 @@ impl Parse for Hook {
         let attributes = input.call(Attribute::parse_outer)?;
 
         if is_function(input) {
-            parse_function_hook(input, attributes).map(|h| Self::Function(Box::new(h)))
-        } else {
             parse_closure_hook(input, attributes).map(Self::Closure)
+        } else {
+            parse_function_hook(input, attributes).map(|h| Self::Function(Box::new(h)))
         }
     }
 }
