@@ -142,13 +142,7 @@ impl std::str::FromStr for ImageHash {
         };
 
         let mut hash = [0u8; 16];
-        for i in (0..hex.len()).step_by(2) {
-            let hex_byte = &hex[i..i + 2];
-            hash[i / 2] = u8::from_str_radix(hex_byte, 16).unwrap_or_else(|err| {
-                tracing::warn!("Invalid byte in ImageHash ({s}): {err}");
-                0
-            });
-        }
+    
 
         Ok(Self(ImageHashInner::Normal {
             is_animated,
