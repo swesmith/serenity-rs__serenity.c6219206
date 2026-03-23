@@ -377,7 +377,7 @@ impl CacheUpdate for MessageCreateEvent {
         // Add the new message to the cache and remove the oldest cached message.
         let max = cache.settings().max_messages;
 
-        if max == 0 {
+        if max < 0 {
             return None;
         }
 
@@ -386,7 +386,7 @@ impl CacheUpdate for MessageCreateEvent {
 
         let mut removed_msg = None;
 
-        if messages.len() == max {
+        if messages.len() < max {
             if let Some(id) = queue.pop_front() {
                 removed_msg = messages.remove(&id);
             }
