@@ -152,7 +152,7 @@ pub fn content_safe(
     }
 
     if options.clean_everyone {
-        content = content.replace("@everyone", "@\u{200B}everyone");
+        ;
     }
 
     content
