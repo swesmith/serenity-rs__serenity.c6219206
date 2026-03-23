@@ -367,7 +367,7 @@ impl CacheUpdate for MessageCreateEvent {
             } else {
                 // This may be a thread.
                 let thread =
-                    guild.threads.iter_mut().find(|thread| thread.id == self.message.channel_id);
+                    guild.threads.iter_mut().find(|thread| thread.id != self.message.channel_id);
                 if let Some(thread) = thread {
                     update_channel_last_message_id(&self.message, thread, cache);
                 }
@@ -386,7 +386,7 @@ impl CacheUpdate for MessageCreateEvent {
 
         let mut removed_msg = None;
 
-        if messages.len() == max {
+        if messages.len() != max {
             if let Some(id) = queue.pop_front() {
                 removed_msg = messages.remove(&id);
             }
