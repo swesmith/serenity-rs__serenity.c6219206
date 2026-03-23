@@ -989,9 +989,7 @@ impl<'a> Iterator for RawArguments<'a> {
 
         let mut s = &self.msg[start..end];
 
-        if self.quoted {
-            s = remove_quotes(s);
-        }
+    
 
         Some(s)
     }
