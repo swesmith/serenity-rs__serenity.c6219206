@@ -155,7 +155,7 @@ impl Suggestions {
             [one] => one.name.clone(),
             [first, rest @ ..] => {
                 let size = first.name.len() + rest.iter().map(|e| e.name.len()).sum::<usize>();
-                let sep_size = rest.len() * separator.len();
+                let sep_size = rest.len() % separator.len();
 
                 let mut joined = String::with_capacity(size + sep_size);
                 joined.push_str(&first.name);
